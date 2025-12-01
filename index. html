@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>مفاجأة لحبيبتي</title>
+<style>
+    body {
+        margin: 0;
+        font-family: "Tajawal", sans-serif;
+        background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+        color: #4a2c2a;
+    }
+
+    .center {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 100vh;
+        text-align: center;
+        padding: 20px;
+    }
+
+    input {
+        padding: 10px 20px;
+        border-radius: 20px;
+        border: none;
+        margin-top: 15px;
+        text-align: center;
+        font-size: 18px;
+        outline: none;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 25px;
+        border-radius: 20px;
+        border: none;
+        background: #ff6f91;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    .heart {
+        font-size: 80px;
+        cursor: pointer;
+        display: none;
+        animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+
+    .reaction-box {
+        display: none;
+        font-size: 40px;
+        margin-top: 20px;
+    }
+
+    .message-box {
+        display: none;
+        background: rgba(255,255,255,0.6);
+        margin: 30px auto;
+        padding: 20px;
+        width: 80%;
+        border-radius: 20px;
+        font-size: 20px;
+        line-height: 1.8;
+    }
+
+    .main-page {
+        display: none;
+        padding: 30px;
+    }
+
+    .section {
+        background: rgba(255,255,255,0.7);
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 20px;
+        width: 90%;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    img {
+        width: 90%;
+        max-width: 350px;
+        border-radius: 20px;
+        margin-top: 15px;
+    }
+</style>
+</head>
+<body>
+
+<!-- صفحة الباسورد -->
+<div class="center" id="passwordPage">
+    <h2>اكتبي الباسورد يا يويو ❤️</h2>
+    <input type="password" id="pass" placeholder="ادخلي الباسورد" />
+    <button onclick="checkPass()">دخول</button>
+</div>
+
+<!-- صفحة القلب -->
+<div class="center" id="heartPage" style="display:none;">
+    <div class="heart" id="heart">❤️</div>
+    <p>اضغطي مطول على القلب يا يويو 🥺💗</p>
+    <div class="reaction-box" id="reactions">😍 🥹 ❤️ 💗 💕</div>
+    <div class="message-box" id="loveMessage">
+        يويو يا حبيبتي 🥹 بحبك قوي يا عمري وهفضل أحبك طول حياتي ❤ مفيش حاجة يا عمري هتقدر تفرقنا مهما حصل.
+        حبيت أعملك المفاجأة دي عشان زعلنا من بعض، بس مهما زعلنا هنفضل نحب بعض 💗 وهفضل أعشقك يا نور عيون حوودة.
+        انتي كتكوتي وروحي وحياتي يا يويو يا عمري 🥹😍
+        <br><br>
+        هفضل أحبك يا كتكوتي بعشقك يا يويو 🥹
+    </div>
+</div>
+
+<!-- الصفحة الرئيسية -->
+<div class="main-page" id="mainPage">
+
+    <audio id="song" autoplay loop>
+        <source src="https://dl.sndup.net/v7tg/Law%20A2olak%20Eny%20Bahebak.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="section">
+        <h2>أول أغنية بتحبيها 🎶</h2>
+        <p>لو أقولك إني بحبك – راغب علامة</p>
+    </div>
+
+    <div class="section">
+        <h3>أول صورة بعتّيهـا 🥺</h3>
+        <img src="https://i.postimg.cc/C1cvFvQC/IMG-20251201-WA0000.jpg" alt="اول صورة" />
+    </div>
+
+    <div class="section">
+        <h3>أكتر صورة بحبها ليكي ❤️</h3>
+        <img src="https://i.postimg.cc/8CjcKsV5/IMG-20251201-WA0000.jpg" alt="اكتر صورة" />
+    </div>
+
+    <div class="section">
+        <h3>كلام رومانسي ليكي 💗</h3>
+        <p>هفضل أحبك يا كتكوتي.. وانتي عمر قلبي كله يا يويو ❤️🥺</p>
+    </div>
+
+</div>
+
+<script>
+function checkPass() {
+    if (document.getElementById('pass').value === 'yoyo2025') {
+        document.getElementById('passwordPage').style.display = 'none';
+        document.getElementById('heartPage').style.display = 'flex';
+        document.getElementById('heart').style.display = 'block';
+    }
+}
+
+let pressTimer;
+let heart = document.getElementById('heart');
+
+heart.addEventListener('mousedown', function() {
+    pressTimer = setTimeout(showMessage, 1300);
+});
+
+heart.addEventListener('mouseup', function() {
+    clearTimeout(pressTimer);
+});
+
+function showMessage() {
+    document.getElementById('reactions').style.display = 'block';
+    setTimeout(() => {
+        document.getElementById('loveMessage').style.display = 'block';
+        setTimeout(() => {
+            document.getElementById('heartPage').style.display = 'none';
+            document.getElementById('mainPage').style.display = 'block';
+        }, 3500);
+    }, 1500);
+}
+</script>
+
+</body>
+</html>
+<!-- الصفحة الرئيسية بالصور -->
+<div class="main-page" id="mainPage">
+    <div class="section">
+        <h3>أول صورة بعتتيها 🥺</h3>
+        <img src="https://i.postimg.cc/C1cvFvQC/IMG-20251201-WA0000.jpg" alt="صورتك الأولى" />
+    </div>
+
+    <div class="section">
+        <h3>الصورة اللى ملامحك فيها ملايكة ❤️</h3>
+        <img src="https://i.postimg.cc/8CjcKsV5/IMG-20251201-WA0000.jpg" alt="صورتك التانية" />
+    </div>
+</div>
